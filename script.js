@@ -1,4 +1,4 @@
-const target='phantom'
+const target='phantom'.toUpperCase()
 
 const words=['example','frfrfrf','rfrfrfr']
 
@@ -78,14 +78,24 @@ function check(){
         }
     }
     if(diff!=1){
-        alert('wrong')
         diff=0
     }
     else{
+        colorcheck();
         pguess=guess;
         diff=0;
         row++;
         makerow();
         currentrow++;
+    }
+}
+
+function colorcheck(){
+    for (let i=0;i<7;i++){
+        const tile= document.getElementById(`tiler${currentrow}c${i}`);
+        if (target[i]==guess[i]){
+            tile.style.backgroundColor = 'beige'
+            tile.style.color = 'black'
+        }
     }
 }
