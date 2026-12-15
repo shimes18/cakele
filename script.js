@@ -1,8 +1,8 @@
 const target='phantom'
 
-const words=['']
+const words=['example','frfrfrf','rfrfrfr']
 
-const ans='example'
+const ans=words[Math.floor(Math.random()*words.length)].toUpperCase()
 
 const board= document.getElementById('board')
 let row=0;
@@ -10,10 +10,13 @@ let column=0;
 let currentrow=0;
 let currentcolumn=0;
 let guess=''
+let diff=0;
+let pguess=ans
 
 makerow();
 
 function makerow(){
+    currentcolumn=0;
     for (let i=0;i<7;i++){
         const tile = document.createElement('div')
         tile.id=`tiler${row}c${i}`
@@ -26,13 +29,14 @@ function makerow(){
         row=1;
         firstrow();
     }
+    guess=''
 }
 
 function firstrow(){
     for (let i=0;i<7;i++){
         const tile= document.getElementById(`tiler0c${i}`)
-        tile.textContent=ans[i].toUpperCase();
-        guess+=ans[i].toUpperCase();
+        tile.textContent=ans[i];
+        guess+=ans[i];
     }
     makerow();
 }
@@ -47,6 +51,7 @@ document.addEventListener('keydown', function (e){
             currentcolumn=0
     }
     if (e.key==='Backspace'){
+        guess=guess.slice(0,-1)
         currentcolumn--;
         const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
         tile.textContent ='';
@@ -64,3 +69,23 @@ document.addEventListener('keydown', function (e){
         }
     }
 } )
+
+function check(){
+    alert(guess)
+    for (let i=0;i<7;i++){
+        if (pguess[i]!=guess[i]){
+            diff++;
+        }
+    }
+    if(diff!=1){
+        alert('wrong')
+        diff=0
+    }
+    else{
+        pguess=guess;
+        diff=0;
+        row++;
+        makerow();
+        currentrow++;
+    }
+}
