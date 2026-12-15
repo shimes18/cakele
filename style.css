@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Phantom Sans';
+  src:
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff')
+      format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2')
+      format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Phantom Sans';
+  src:
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff')
+      format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff2')
+      format('woff2');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Phantom Sans';
+  src:
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff')
+      format('woff'),
+    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2')
+      format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Phantom Sans';
+  margin: 0;
+  padding: 0;
+  background-image: url('images/bg.png');
+  color: whitesmoke;
+}
+
+#header{
+  text-align: center;
+  font-size: 30px;
+  font-weight: bolder;
+  font-style: italic;
+}
+#headdec{
+  color: limegreen
+}
+#announce{
+  text-align: center;
+  margin-top: 20px;
+}
+#steps{
+  margin-top: 5px;
+  text-align: center;
+}
+#board{
+  display: grid;
+  grid-template-columns: repeat(7,50px);
+  gap: 2px;
+  height: 140vh;
+  justify-content: center;
+  margin-top: 10px;
+}
+.tile{
+  height: 10vw;
+  width: 10vw;
+  background: none;
+  border-width: 4px;
+  border-color: whitesmoke;
+  border-style: solid;
+}
