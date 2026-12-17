@@ -77,3 +77,33 @@ body {
   font-weight: bolder;
   margin-top: 5px;
 }
+
+.noise{
+  position: fixed;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 9999;
+  opacity: 0.1;
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+}
+#noise1{
+  top:0;
+  left:0;
+  mask-image: radial-gradient(circle at top left , black 0%, transparent 70%);
+}
+#noise4{
+  bottom:0;
+  right:0;
+  mask-image: radial-gradient(circle at bottom right , black 0%, transparent 70%);
+}
+#noise2{
+  top:0;
+  right:0;
+  mask-image: radial-gradient(circle at top right , black 0%, transparent 70%);
+}
+#noise3{
+  bottom:0;
+  left:0;
+  mask-image: radial-gradient(circle at bottom left , black 0%, transparent 70%);
+}

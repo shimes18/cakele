@@ -1,6 +1,6 @@
 const target='phantom'.toUpperCase()
 
-const words=['example','frfrfrf','rfrfrfr']
+const words=['example','prfrfrf','rfrfrfr']
 
 const ans=words[Math.floor(Math.random()*words.length)].toUpperCase()
 
@@ -38,7 +38,15 @@ function firstrow(){
         tile.textContent=ans[i];
         guess+=ans[i];
     }
+    for (let i=0;i<7;i++){
+        const tile= document.getElementById(`tiler0c${i}`);
+        if (target[i]==guess[i]){
+            tile.style.backgroundColor = 'beige'
+            tile.style.color = 'black'
+        }
+    }
     makerow();
+
 }
 
 
