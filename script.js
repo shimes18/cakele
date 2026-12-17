@@ -13,6 +13,14 @@ let guess=''
 let diff=0;
 let pguess=ans
 
+const keys = [
+    ['Q' , 'W' , 'E' , 'R' , 'T' , 'Y' , 'U' , 'I' , 'O' ,'P'],
+    ['A' , 'S' , 'D' , 'F' , 'G' , 'H' , 'J' , 'K' , 'L'],
+    ['ENTER' , 'Z' , 'X' , 'C' , 'V', 'B', 'N' ,'M' , '⌫']
+]
+
+const keyboard = document.getElementById('keyboard')
+
 makerow();
 
 function makerow(){
@@ -107,3 +115,23 @@ function colorcheck(){
         }
     }
 }
+
+keys.forEach(key=>{
+    const row = document.createElement('div')
+    row.classList.add('keyboardrow')
+
+    key.forEach(alpha=>{
+        const button = document.createElement('button')
+        button.textContent= alpha;
+        button.classList.add('keyadded')
+        button.dataset.keyadded = alpha
+
+        row.appendChild(button)
+
+        if (alpha==='ENTER' || alpha==='⌫' ){
+            button.classList.add('beige')
+        }
+    })
+
+    keyboard.appendChild(row)
+})

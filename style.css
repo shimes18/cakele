@@ -107,3 +107,48 @@ body {
   left:0;
   mask-image: radial-gradient(circle at bottom left , black 0%, transparent 70%);
 }
+
+#keyboard{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  bottom:0;
+  font-size: 20px;
+  z-index: 100;
+  gap: 8px;
+  left: 5vw;
+}
+
+.keyboardrow{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 5px;
+  width: 90vw;
+}
+
+.keyadded{
+  background-color: rgb(65, 63, 63);
+  border-style: none;
+  color: whitesmoke;
+  height: 40px;
+  width: 40px;
+}
+
+.keyadded:hover{
+  background-color: whitesmoke;
+  color: black;
+}
+
+.beige{
+  background-color: rgb(255, 255, 242);
+  color: black;
+  font-size: 15px;
+  width: 20vw;
+}
+
+.beige:hover{
+  background-color: gray;
+  color: beige
+}
