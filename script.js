@@ -96,7 +96,7 @@ async function check(){
         keyboard.style.display='none';
         document.getElementById('announce').innerHTML= '';
         document.getElementById('steps').innerHTML= '';
-
+        document.getElementById('eval').style.display= 'flex';
     }
     await checkdic()
     if (state=='true'){
