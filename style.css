@@ -118,6 +118,7 @@ body {
   z-index: 100;
   gap: 8px;
   left: 5vw;
+  margin-top: 10px;
 }
 
 .keyboardrow{

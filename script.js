@@ -12,6 +12,7 @@ let currentcolumn=0;
 let guess=''
 let diff=0;
 let pguess=ans
+let height=100;
 
 const keys = [
     ['Q' , 'W' , 'E' , 'R' , 'T' , 'Y' , 'U' , 'I' , 'O' ,'P'],
@@ -131,7 +132,32 @@ keys.forEach(key=>{
         if (alpha==='ENTER' || alpha==='⌫' ){
             button.classList.add('beige')
         }
+
+    button.addEventListener('click', function(){
+            if (currentcolumn<0){
+                currentcolumn=0
+            }
+            if (button.textContent!=='ENTER' && button.textContent!=='⌫'){
+                if (currentcolumn<7){
+                    const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
+                    tile.textContent=button.textContent;
+                    guess+=button.textContent;
+                    currentcolumn++;
+                }
+            }
+            else if (button.textContent=='⌫'){
+                guess=guess.slice(0,-1)
+                currentcolumn--;
+                const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
+                tile.textContent ='';
+            }
+            else if(button.textContent=='ENTER' && currentcolumn==7){
+                check();
+            }
+        })
     })
 
     keyboard.appendChild(row)
+   
 })
+
