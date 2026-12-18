@@ -14,6 +14,7 @@ let diff=0;
 let pguess=ans
 let height=100;
 let state=''
+let step=0
 
 const keys = [
     ['Q' , 'W' , 'E' , 'R' , 'T' , 'Y' , 'U' , 'I' , 'O' ,'P'],
@@ -88,12 +89,16 @@ document.addEventListener('keydown', function (e){
     }
 } )
 
-function check(){
-    checkdic()
-    setTimeout(()=>{
-        console.log('wait')
-    },100)
-    alert(state)
+async function check(){
+
+    if (target==guess){
+        board.style.display='none'
+        keyboard.style.display='none';
+        document.getElementById('announce').innerHTML= '';
+        document.getElementById('steps').innerHTML= '';
+
+    }
+    await checkdic()
     if (state=='true'){
         for (let i=0;i<wordlength;i++){
             if (pguess[i]!=guess[i]){
@@ -110,9 +115,31 @@ function check(){
             row++;
             makerow();
             currentrow++;
+            step++;
+            document.getElementById('steps').innerHTML= 'Steps: '+step;
         }
         state=''
     }
+    else{
+        for (let i=0;i<wordlength;i++){
+            const tile= document.getElementById(`tiler${currentrow}c${i}`)
+            tile.animate(
+                [
+                    {transform: 'translateX(0)'},
+                    {transform: 'translateX(10px)'},
+                    {transform: 'translateX(-10px)'},
+                    
+                    {transform: 'translateX(10px)'},
+                    {transform: 'translateX(0)'}
+                ],
+                {
+                    duration: 400,
+                    easing: 'ease-in-out'
+                }
+            )
+        }
+    }
+    
 }
 
 function colorcheck(){
@@ -173,7 +200,6 @@ async function checkdic(){
     const words = guess.trim().toLowerCase();
     try{
         const checker = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${words}`);
-        alert(checker.ok)
         if (checker.ok){
             state='true'
         }
