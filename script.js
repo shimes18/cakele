@@ -1,6 +1,6 @@
-const target='phantom'.toUpperCase()
+const target='cake'.toUpperCase()
 
-const words=['example','prfrfrf','rfrfrfr']
+const words = ["tail","horn","mask","code","fore","salt","mall","fire","rack","list","some","host","poll","life","torn","date","lime","tile","rich","pill","duke","just","main","went","copy","live","jump","june","home","calm","told","done","roll","corn","yell","fail","burn","rope","fact","lamb","bend","mood","nose","doll","tube","type","moth","sail","paid","rice","curl","harm","mind","fell","golf","wise","cell","said","loan","dude","full","rain","most","tank","rule","sell","dove","soak","disc","hook","join","coin","raid","chin","wife","nine","fork","tent","will","book","belt","gain","pure","damp","bell","tore","hide","mend","easy","leak","five","move","pace","sing","hill","dust","fist","fast","tire","hire"]
 
 const ans=words[Math.floor(Math.random()*words.length)].toUpperCase()
 
@@ -13,20 +13,21 @@ let guess=''
 let diff=0;
 let pguess=ans
 let height=100;
+let state=''
 
 const keys = [
     ['Q' , 'W' , 'E' , 'R' , 'T' , 'Y' , 'U' , 'I' , 'O' ,'P'],
     ['A' , 'S' , 'D' , 'F' , 'G' , 'H' , 'J' , 'K' , 'L'],
     ['ENTER' , 'Z' , 'X' , 'C' , 'V', 'B', 'N' ,'M' , '⌫']
 ]
-
+const wordlength=4;
 const keyboard = document.getElementById('keyboard')
 
 makerow();
 
 function makerow(){
     currentcolumn=0;
-    for (let i=0;i<7;i++){
+    for (let i=0;i<wordlength;i++){
         const tile = document.createElement('div')
         tile.id=`tiler${row}c${i}`
         tile.classList.add('tile');
@@ -42,12 +43,12 @@ function makerow(){
 }
 
 function firstrow(){
-    for (let i=0;i<7;i++){
+    for (let i=0;i<wordlength;i++){
         const tile= document.getElementById(`tiler0c${i}`)
         tile.textContent=ans[i];
         guess+=ans[i];
     }
-    for (let i=0;i<7;i++){
+    for (let i=0;i<wordlength;i++){
         const tile= document.getElementById(`tiler0c${i}`);
         if (target[i]==guess[i]){
             tile.style.backgroundColor = 'beige'
@@ -74,11 +75,11 @@ document.addEventListener('keydown', function (e){
         tile.textContent ='';
         
     }
-    else if (e.key==='Enter' && currentcolumn==7){
+    else if (e.key==='Enter' && currentcolumn==wordlength){
         check();
     }
     else if (/^[a-zA-Z]$/.test(e.key)){
-        if (currentcolumn<7){
+        if (currentcolumn<wordlength){
             const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
             tile.textContent=key;
             guess+=key;
@@ -88,27 +89,34 @@ document.addEventListener('keydown', function (e){
 } )
 
 function check(){
-    alert(guess)
-    for (let i=0;i<7;i++){
-        if (pguess[i]!=guess[i]){
-            diff++;
+    checkdic()
+    setTimeout(()=>{
+        console.log('wait')
+    },100)
+    alert(state)
+    if (state=='true'){
+        for (let i=0;i<wordlength;i++){
+            if (pguess[i]!=guess[i]){
+                diff++;
+            }
         }
-    }
-    if(diff!=1){
-        diff=0
-    }
-    else{
-        colorcheck();
-        pguess=guess;
-        diff=0;
-        row++;
-        makerow();
-        currentrow++;
+        if(diff!=1){
+            diff=0
+        }
+        else{
+            colorcheck();
+            pguess=guess;
+            diff=0;
+            row++;
+            makerow();
+            currentrow++;
+        }
+        state=''
     }
 }
 
 function colorcheck(){
-    for (let i=0;i<7;i++){
+    for (let i=0;i<wordlength;i++){
         const tile= document.getElementById(`tiler${currentrow}c${i}`);
         if (target[i]==guess[i]){
             tile.style.backgroundColor = 'beige'
@@ -138,7 +146,7 @@ keys.forEach(key=>{
                 currentcolumn=0
             }
             if (button.textContent!=='ENTER' && button.textContent!=='⌫'){
-                if (currentcolumn<7){
+                if (currentcolumn<wordlength){
                     const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
                     tile.textContent=button.textContent;
                     guess+=button.textContent;
@@ -151,7 +159,7 @@ keys.forEach(key=>{
                 const tile= document.getElementById(`tiler${currentrow}c${currentcolumn}`)
                 tile.textContent ='';
             }
-            else if(button.textContent=='ENTER' && currentcolumn==7){
+            else if(button.textContent=='ENTER' && currentcolumn==wordlength){
                 check();
             }
         })
@@ -160,4 +168,20 @@ keys.forEach(key=>{
     keyboard.appendChild(row)
    
 })
+
+async function checkdic(){
+    const words = guess.trim().toLowerCase();
+    try{
+        const checker = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${words}`);
+        alert(checker.ok)
+        if (checker.ok){
+            state='true'
+        }
+        else{
+            state='false'
+        }
+    } catch(e){
+        state='false'
+    }
+}
 
