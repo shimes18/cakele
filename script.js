@@ -91,13 +91,7 @@ document.addEventListener('keydown', function (e){
 
 async function check(){
 
-    if (target==guess){
-        board.style.display='none'
-        keyboard.style.display='none';
-        document.getElementById('announce').innerHTML= '';
-        document.getElementById('steps').innerHTML= '';
-        document.getElementById('eval').style.display= 'flex';
-    }
+    
     await checkdic()
     if (state=='true'){
         for (let i=0;i<wordlength;i++){
@@ -109,6 +103,13 @@ async function check(){
             diff=0
         }
         else{
+            if (target==guess){
+                board.style.display='none'
+                keyboard.style.display='none';
+                document.getElementById('announce').innerHTML= '';
+                document.getElementById('steps').innerHTML= '';
+                document.getElementById('eval').style.display= 'flex';
+            }
             colorcheck();
             pguess=guess;
             diff=0;
