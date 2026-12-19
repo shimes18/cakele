@@ -66,8 +66,8 @@ body {
   margin-top: 10px;
 }
 .tile{
-  height: 10vw;
-  width: 10vw;
+  height: 10vh;
+  width: 10vh;
   background: none;
   border-width: 4px;
   border-color: whitesmoke;
